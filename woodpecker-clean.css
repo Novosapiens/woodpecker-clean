@@ -1,0 +1,376 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+:root,
+:root[data-theme="light"] {
+--ui-bg: #f4f4f5;
+--ui-panel: #fcfcfd;
+--ui-surface: #ffffff;
+--ui-border: #e4e4e7;
+--ui-divider: #ececef;
+--ui-hover: #f7f7f8;
+--ui-text: #18181b;
+--ui-muted: #71717a;
+--ui-faint: #a1a1aa;
+--ui-primary-bg: #111113;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #27272a;
+--ui-pending: #d4d4d8;
+--ui-accent: #18181b;
+--ui-accent-hover: #27272a;
+}
+:root[data-theme="dark"] {
+--ui-bg: #09090b;
+--ui-panel: #111113;
+--ui-surface: #18181b;
+--ui-border: #27272a;
+--ui-divider: #222226;
+--ui-hover: #1f1f23;
+--ui-text: #fafafa;
+--ui-muted: #a1a1aa;
+--ui-faint: #71717a;
+--ui-primary-bg: #fafafa;
+--ui-primary-fg: #09090b;
+--ui-primary-hover: #e4e4e7;
+--ui-pending: #3f3f46;
+--ui-accent: #3f3f46;
+--ui-accent-hover: #52525b;
+}
+:root {
+--ui-radius: 10px;
+--ui-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+--ui-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+--ui-running: #3b82f6;
+--ui-success: #16a34a;
+--ui-failure: #dc2626;
+--ui-warning: #eab308;
+--ui-killed: #a1a1aa;
+}
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+--wp-background-100: var(--ui-panel);
+--wp-background-200: var(--ui-surface);
+--wp-background-300: var(--ui-divider);
+--wp-background-400: var(--ui-border);
+--wp-text-100: var(--ui-text);
+--wp-text-200: var(--ui-text);
+--wp-text-alt-100: var(--ui-muted);
+--wp-primary-100: var(--ui-surface);
+--wp-primary-200: var(--ui-surface);
+--wp-primary-300: var(--ui-surface);
+--wp-primary-text-100: var(--ui-text);
+--wp-control-neutral-100: var(--ui-hover);
+--wp-control-neutral-200: var(--ui-divider);
+--wp-control-neutral-300: var(--ui-border);
+--wp-state-info-100: var(--ui-running);
+--wp-state-ok-100: var(--ui-success);
+--wp-state-warn-100: var(--ui-warning);
+--wp-state-neutral-100: var(--ui-killed);
+--wp-error-100: var(--ui-failure);
+--wp-control-ok-100: var(--ui-accent);
+--wp-control-ok-200: var(--ui-accent-hover);
+--wp-control-ok-300: var(--ui-accent-hover);
+}
+html, body, #app {
+font-family: var(--ui-font) !important;
+font-size: 14px;
+color: var(--ui-text);
+background: var(--ui-bg) !important;
+-webkit-font-smoothing: antialiased;
+font-feature-settings: 'cv11', 'tnum';
+}
+code, pre, kbd, [class*="font-mono"] { font-family: var(--ui-mono) !important; }
+.app {
+background: var(--ui-panel) !important;
+border: 1px solid var(--ui-border);
+border-radius: 14px;
+margin: 8px !important;
+width: calc(100% - 16px) !important;
+height: calc(100% - 16px) !important;
+overflow: hidden;
+}
+main [class*="max-w-5xl"] {
+max-width: 1200px !important;
+padding-left: 28px !important;
+padding-right: 28px !important;
+}
+nav:has(.navbar-link) {
+background: var(--ui-surface) !important;
+color: var(--ui-text) !important;
+border-bottom: 1px solid var(--ui-border) !important;
+box-shadow: none !important;
+padding: 10px 20px !important;
+font-weight: 500 !important;
+}
+nav:has(.navbar-link) svg[fill="#fff"] { fill: var(--ui-text) !important; }
+div[class*="bg-wp-primary-200"] > svg { fill: var(--ui-text) !important; }
+.navbar-link,
+.navbar-icon {
+color: var(--ui-muted) !important;
+border-radius: 6px;
+transition: background .12s, color .12s;
+}
+.navbar-link:hover,
+.navbar-icon:hover,
+.navbar-link.router-link-active { color: var(--ui-text) !important; background: var(--ui-hover) !important; }
+.navbar-icon { border: 0 !important; box-shadow: none !important; }
+.active-pipelines-toggle { background: transparent !important; }
+.active-pipelines-toggle [class*="rounded"] {
+background: color-mix(in srgb, var(--ui-running) 14%, transparent) !important;
+color: var(--ui-running) !important;
+font-size: 12px;
+}
+main header :not(a)[class*="border-b"] { border-color: var(--ui-divider) !important; }
+main header a[class*="border-b-2"] {
+color: var(--ui-muted) !important;
+padding: 0 !important;
+margin-right: 14px;
+font-weight: 500;
+transition: color .12s;
+}
+main header a[class*="border-b-2"] > span {
+background: none !important;
+padding: 10px 2px !important;
+min-width: 0 !important;
+}
+main header a[class*="border-b-2"] > span > svg { display: none; }
+main header a[class*="border-b-2"]:hover { color: var(--ui-text) !important; }
+main header a[class*="border-b-2"][aria-current="page"] {
+color: var(--ui-text) !important;
+border-bottom-color: var(--ui-text) !important;
+}
+main header h1 { white-space: nowrap; }
+main header div:has(> div > h1) > div:has(> h1) { flex-shrink: 0; }
+main header div:has(> div > h1) > div:not(:has(> h1)) { min-width: 0; flex: 1 1 auto; }
+main header div:has(> div > h1) > div:not(:has(> h1)) > div { min-width: 0; }
+main header div:has(> div > h1) > div:not(:has(> h1)) [class*="min-w-0"] { overflow: hidden; }
+main header div:has(> div > h1) > div:not(:has(> h1)) [class*="min-w-0"] * {
+white-space: nowrap;
+text-overflow: ellipsis;
+overflow: hidden;
+}
+:where([class*="disabled:cursor-not-allowed"][class*="border"]) {
+border-radius: 7px !important;
+font-weight: 500;
+font-size: 13px;
+padding: 5px 12px !important;
+box-shadow: 0 1px 1px rgb(0 0 0 / .03);
+transition: background .12s, border-color .12s;
+}
+:where([class*="disabled:cursor-not-allowed"][class*="bg-wp-control-neutral"]) {
+border: 1px solid var(--ui-border) !important;
+background: var(--ui-surface) !important;
+color: var(--ui-text) !important;
+}
+:where([class*="disabled:cursor-not-allowed"][class*="bg-wp-control-neutral"]):hover {
+background: var(--ui-hover) !important;
+border-color: var(--ui-faint) !important;
+}
+a[href$="/manual"][class*="rounded"] {
+background: var(--ui-primary-bg) !important;
+border-color: var(--ui-primary-bg) !important;
+color: var(--ui-primary-fg) !important;
+}
+a[href$="/manual"][class*="rounded"]:hover {
+background: var(--ui-primary-hover) !important;
+border-color: var(--ui-primary-hover) !important;
+}
+a[href$="/manual"] * { color: inherit !important; }
+.space-y-4:has(> [class*="rounded-md"][class*="border"]) {
+background: var(--ui-surface);
+border: 1px solid var(--ui-border);
+border-radius: var(--ui-radius);
+overflow: hidden;
+}
+.space-y-4 > [class*="rounded-md"][class*="border"] {
+margin: 0 !important;
+border: 0 !important;
+border-radius: 0 !important;
+border-bottom: 1px solid var(--ui-divider) !important;
+background: var(--ui-surface) !important;
+color: var(--ui-text) !important;
+align-items: center;
+transition: background .1s;
+}
+.space-y-4 > [class*="rounded-md"][class*="border"]:not([class*="p-0"]) { padding: 11px 16px !important; }
+.space-y-4 > [class*="rounded-md"][class*="border"]:last-child { border-bottom: 0 !important; }
+.space-y-4 > a[class*="rounded-md"][class*="border"]:hover { background: var(--ui-hover) !important; }
+.space-y-4:has(> [class*="rounded-md"][class*="border"])::before {
+display: block;
+padding: 10px 16px;
+font-size: 13px;
+font-weight: 600;
+color: var(--ui-text);
+border-bottom: 1px solid var(--ui-divider);
+}
+.space-y-4:has(> a[href*="/pipeline/"])::before        { content: "Pipeline"; padding-left: 40px; }
+.space-y-4:has(> a[href*="/branches/"])::before        { content: "Branch"; }
+.space-y-4:has(> a[href*="/pull-requests/"])::before   { content: "Pull request"; }
+span[class*="inline-flex"]:has(> [class*="rounded-l-full"]) {
+border: 1px solid var(--ui-border);
+border-radius: 9999px;
+overflow: hidden;
+font-size: 11px;
+font-weight: 500;
+background: var(--ui-surface);
+}
+span[class*="inline-flex"]:has(> [class*="rounded-l-full"]) > span {
+border: 0 !important;
+border-radius: 0 !important;
+padding: 1px 8px !important;
+background: transparent !important;
+color: var(--ui-text) !important;
+}
+span[class*="inline-flex"]:has(> [class*="rounded-l-full"]) > span:only-child { color: var(--ui-muted) !important; }
+span[class*="inline-flex"]:has(> [class*="rounded-l-full"]) > span:first-child:not(:only-child) {
+background: var(--ui-hover) !important;
+color: var(--ui-muted) !important;
+border-right: 1px solid var(--ui-border) !important;
+}
+.space-y-4 > a[href*="/branches/"] {
+font-family: var(--ui-mono);
+font-size: 13px;
+}
+.space-y-4 > a[href*="/branches/"] [class*="rounded"] { font-family: var(--ui-font); }
+.space-y-4 > a[href*="/branches/"]::after {
+content: "›";
+margin-left: 12px;
+color: var(--ui-faint);
+font-family: var(--ui-font);
+font-size: 16px;
+line-height: 1;
+}
+.space-y-4 > a[href*="/branches/"]:not(:has(> [class*="ml-auto"]))::after { margin-left: auto; }
+:where(main [class*="rounded-md"][class*="border"][class*="overflow-hidden"]):has(> button:first-child) {
+border-color: var(--ui-border) !important;
+border-radius: var(--ui-radius) !important;
+background: var(--ui-surface);
+}
+:where(main [class*="rounded-md"][class*="border"][class*="overflow-hidden"]) > button:first-child {
+background: var(--ui-surface) !important;
+color: var(--ui-text) !important;
+font-weight: 600 !important;
+font-size: 13px;
+padding: 10px 16px !important;
+align-items: center;
+transition: background .1s;
+}
+:where(main [class*="rounded-md"][class*="border"][class*="overflow-hidden"]) > button:first-child:hover { background: var(--ui-hover) !important; }
+:where(main [class*="rounded-md"][class*="border"][class*="overflow-hidden"]) > button:first-child svg { color: var(--ui-faint); }
+main [class*="gap-y-4"]:has(> [class*="rounded-md"][class*="border"][class*="overflow-hidden"] > button:first-child) { row-gap: 8px !important; }
+.space-y-4 > a[href*="/pipeline/"] { padding: 0 !important; }
+.space-y-4 > a[href*="/pipeline/"] > div:first-child {
+flex: 0 0 40px !important;
+width: 40px !important;
+justify-content: center;
+align-self: stretch;
+}
+.space-y-4 > a[href*="/pipeline/"] > div:first-child > div:first-child {
+width: 8px !important;
+height: 8px !important;
+flex: none;
+border-radius: 9999px;
+box-shadow: inset 0 0 0 1.5px var(--ui-faint); 
+}
+.space-y-4 > a[href*="/pipeline/"] > div:first-child > div[class*="bg-wp-"] { box-shadow: none; }
+.space-y-4 > a[href*="/pipeline/"] > div:first-child > div:not(:first-child) { display: none !important; }
+.space-y-4 > a[href*="/pipeline/"]                                      { box-shadow: inset 3px 0 0 var(--ui-pending) !important; }
+.space-y-4 > a[href*="/pipeline/"]:has([class*="bg-wp-state-info"])     { box-shadow: inset 3px 0 0 var(--ui-running) !important; }
+.space-y-4 > a[href*="/pipeline/"]:has([class*="bg-wp-state-ok"])       { box-shadow: inset 3px 0 0 var(--ui-success) !important; }
+.space-y-4 > a[href*="/pipeline/"]:has([class*="bg-wp-error"])          { box-shadow: inset 3px 0 0 var(--ui-failure) !important; }
+.space-y-4 > a[href*="/pipeline/"]:has([class*="bg-wp-state-warn"])     { box-shadow: inset 3px 0 0 var(--ui-warning) !important; }
+.space-y-4 > a[href*="/pipeline/"]:has([class*="bg-wp-state-neutral"])  { box-shadow: inset 3px 0 0 var(--ui-killed) !important; }
+.space-y-4 > a[href*="/pipeline/"] > div:nth-child(2) {
+padding: 9px 16px 9px 0 !important;
+align-items: center;
+}
+.space-y-4 > a[href*="/pipeline/"] img {
+width: 18px !important;
+height: 18px !important;
+border-radius: 9999px !important;
+}
+.space-y-4 > a[href*="/pipeline/"] [class*="text-wp-text-alt"] { color: var(--ui-faint) !important; }
+.space-y-4 > a[href*="/pipeline/"] [class*="text-wp-text-alt"]:first-child {
+color: var(--ui-muted) !important;
+text-decoration: underline dotted var(--ui-faint);
+text-underline-offset: 4px;
+}
+.space-y-4 > a[href*="/pipeline/"] [class*="text-ellipsis"] {
+color: var(--ui-text) !important;
+font-weight: 500;
+text-decoration: none !important;
+}
+@media (min-width: 768px) {
+.space-y-4 > a[href*="/pipeline/"] [class*="grid-cols"] {
+color: var(--ui-muted) !important;
+font-size: 13px;
+grid-template-rows: none !important;
+grid-template-columns: 96px 92px 92px 120px !important;
+grid-auto-flow: column !important;
+column-gap: 16px !important;
+width: auto !important;
+}
+.space-y-4 > a[href*="/pipeline/"] [class*="grid-cols"] > * { min-width: 0; }
+.space-y-4 > a[href*="/pipeline/"] [class*="grid-cols"] svg { color: var(--ui-faint); width: 14px; height: 14px; }
+.space-y-4 > a[href*="/pipeline/"] [class*="grid-cols"] > :nth-child(2) [class*="truncate"] {
+font-family: var(--ui-mono);
+font-size: 12px;
+}
+}
+main > aside {
+background: var(--ui-surface) !important;
+border-left: 1px solid var(--ui-border) !important;
+box-shadow: -12px 0 32px -12px rgb(0 0 0 / .12) !important;
+align-items: stretch !important;
+}
+main > aside:has(> a[href*="/pipeline/"])::before {
+content: "Active pipelines";
+position: sticky;
+top: 0;
+z-index: 1;
+padding: 14px 16px;
+font-size: 13px;
+font-weight: 600;
+color: var(--ui-text);
+background: var(--ui-surface);
+border-bottom: 1px solid var(--ui-border);
+}
+main > aside > a[href*="/pipeline/"] {
+padding: 12px 16px 12px 14px !important;
+border-bottom: 1px solid var(--ui-divider) !important;
+box-shadow: inset 3px 0 0 var(--ui-pending);
+transition: background .1s;
+}
+main > aside > a[href*="/pipeline/"]:hover { background: var(--ui-hover) !important; }
+main > aside > a[href*="/pipeline/"]:has([class*="state-info"])    { box-shadow: inset 3px 0 0 var(--ui-running); }
+main > aside > a[href*="/pipeline/"]:has([class*="state-ok"])      { box-shadow: inset 3px 0 0 var(--ui-success); }
+main > aside > a[href*="/pipeline/"]:has([class*="wp-error"])      { box-shadow: inset 3px 0 0 var(--ui-failure); }
+main > aside > a[href*="/pipeline/"]:has([class*="state-warn"])    { box-shadow: inset 3px 0 0 var(--ui-warning); }
+main > aside > a[href*="/pipeline/"]:has([class*="state-neutral"]) { box-shadow: inset 3px 0 0 var(--ui-killed); }
+main > aside > a[href*="/pipeline/"] svg { width: 16px; height: 16px; }
+main > aside > a[href*="/pipeline/"] > div > div:first-child { align-items: flex-start !important; padding-top: 2px; }
+main > aside > a[href*="/pipeline/"] [class*="flex-col"][class*="min-w-0"] { margin-left: 10px !important; gap: 2px; }
+main > aside > a[href*="/pipeline/"] [class*="text-ellipsis"] {
+order: -1;
+color: var(--ui-text);
+font-weight: 500;
+font-size: 13px;
+}
+main > aside > a[href*="/pipeline/"] a[href^="/repos/"] {
+color: var(--ui-muted) !important;
+text-decoration: none !important;
+font-size: 12px;
+}
+main > aside > a[href*="/pipeline/"] a[href^="/repos/"]:hover { color: var(--ui-text) !important; }
+main > aside > a[href*="/pipeline/"] [class*="mt-2"] {
+flex-direction: row !important;
+gap: 14px;
+margin-top: 4px !important;
+color: var(--ui-muted);
+font-size: 12px;
+}
+main > aside > a[href*="/pipeline/"] [class*="mt-2"] > * { margin: 0 !important; gap: 4px; }
+main > aside > a[href*="/pipeline/"] [class*="mt-2"] svg { width: 13px; height: 13px; color: var(--ui-faint); }
+::selection { background: var(--ui-border); }
+* { scrollbar-color: var(--ui-border) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ui-border); border-radius: 10px; border: 3px solid var(--ui-panel); }
+::-webkit-scrollbar-track { background: transparent; }

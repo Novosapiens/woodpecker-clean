@@ -1,0 +1,17 @@
+{
+  "name": "woodpecker-clean",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A clean, neutral theme for the Woodpecker CI web UI (custom CSS).",
+  "license": "MIT",
+  "scripts": {
+    "stack:up": "test/stack/up.sh",
+    "stack:down": "test/stack/down.sh",
+    "test": "playwright test",
+    "test:screenshots": "UPDATE_SCREENSHOTS=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -1,0 +1,65 @@
+# Throwaway Woodpecker + Forgejo stack used by the theme tests.
+# Ports: Forgejo http://localhost:3100 (browser must resolve the host "forgejo" to 127.0.0.1),
+# Woodpecker http://localhost:8100
+#
+# WOODPECKER_IMAGE_TAG selects the Woodpecker version under test (default: v3).
+# Client id/secret are produced by stack/up.sh and passed through the environment.
+name: wp-theme-test
+
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:11
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__database__DB_TYPE=sqlite3
+      - FORGEJO__security__INSTALL_LOCK=true
+      - FORGEJO__server__ROOT_URL=http://forgejo:3100/
+      - FORGEJO__server__HTTP_PORT=3100
+      - FORGEJO__service__DISABLE_REGISTRATION=true
+      - FORGEJO__webhook__ALLOWED_HOST_LIST=*
+      - FORGEJO__log__LEVEL=Warn
+    ports:
+      - "127.0.0.1:3100:3100"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3100/api/healthz"]
+      interval: 2s
+      retries: 60
+
+  woodpecker-server:
+    image: woodpeckerci/woodpecker-server:${WOODPECKER_IMAGE_TAG:-v3}
+    profiles: ["woodpecker"]
+    depends_on:
+      forgejo:
+        condition: service_healthy
+    environment:
+      - WOODPECKER_HOST=http://localhost:8100
+      - WOODPECKER_OPEN=true
+      - WOODPECKER_ADMIN=wpadmin
+      - WOODPECKER_AGENT_SECRET=theme-test-agent-secret
+      - WOODPECKER_FORGEJO=true
+      - WOODPECKER_FORGE_URL=http://forgejo:3100
+      - WOODPECKER_EXPERT_WEBHOOK_HOST=http://woodpecker-server:8000
+      - WOODPECKER_FORGEJO_CLIENT=${FORGEJO_CLIENT}
+      - WOODPECKER_FORGEJO_SECRET=${FORGEJO_SECRET}
+      - WOODPECKER_CUSTOM_CSS_FILE=/theme/woodpecker-clean.css
+      - WOODPECKER_LOG_LEVEL=warn
+    volumes:
+      # Mount the folder, not the file: editors replace files, which breaks single-file mounts.
+      - ../..:/theme:ro
+    ports:
+      - "127.0.0.1:8100:8000"
+
+  woodpecker-agent:
+    image: woodpeckerci/woodpecker-agent:${WOODPECKER_IMAGE_TAG:-v3}
+    profiles: ["woodpecker"]
+    depends_on:
+      - woodpecker-server
+    restart: on-failure
+    environment:
+      - WOODPECKER_SERVER=woodpecker-server:9000
+      - WOODPECKER_AGENT_SECRET=theme-test-agent-secret
+      - WOODPECKER_MAX_WORKFLOWS=2
+      - WOODPECKER_HOSTNAME=theme-test-agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

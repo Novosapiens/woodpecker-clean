@@ -1,0 +1,58 @@
+name: theme compatibility
+
+# Runs the theme against real Woodpecker servers:
+#   v3.21.0  the oldest version the theme is known to support
+#   v3       the latest stable release
+#   next     Woodpecker's main branch, an early warning for the next release
+# The weekly schedule catches upstream UI changes before they reach a release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: woodpecker ${{ matrix.tag }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Breakage on `next` should not block pull requests, but a scheduled run must go red.
+    continue-on-error: ${{ matrix.tag == 'next' && github.event_name != 'schedule' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v3.21.0, v3, next]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Start Forgejo + Woodpecker
+        run: test/stack/up.sh
+        env:
+          WOODPECKER_IMAGE_TAG: ${{ matrix.tag }}
+
+      - name: Run theme tests
+        run: npx playwright test
+
+      - name: Stack logs
+        if: failure()
+        run: docker compose -f test/stack/docker-compose.yml --profile woodpecker logs --no-color | tail -200
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.tag }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
