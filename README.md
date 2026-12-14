@@ -23,7 +23,7 @@ Download the file from the latest release:
 
 ```sh
 curl -fsSLo /etc/woodpecker/woodpecker-clean.css \
-  https://github.com/OWNER/woodpecker-clean/releases/latest/download/woodpecker-clean.css
+  https://github.com/Novosapiens/woodpecker-clean/releases/latest/download/woodpecker-clean.css
 ```
 
 Then point the **server** at it.
@@ -47,6 +47,14 @@ services:
 
 Restart the server and reload the browser. Woodpecker serves the file at `/assets/custom.css`.
 If you already use a custom CSS file, add this theme's contents to it, because Woodpecker loads only one file.
+
+### Light, dark and auto
+
+Woodpecker has a per-user **Theme** setting (User settings → General: light, dark or auto).
+It only switches between light and dark; Woodpecker has no way to install or choose other themes.
+This theme works with that setting: it gives each of light and dark its own palette, and each user's
+choice still decides which one they see. The theme itself is set by the server admin and applies to
+everyone on that server.
 
 ### Fonts and privacy
 
