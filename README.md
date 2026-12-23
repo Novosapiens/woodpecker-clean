@@ -1,6 +1,6 @@
-# woodpecker-clean
+# Chitraqoot
 
-A clean, neutral theme for the [Woodpecker CI](https://woodpecker-ci.org) web UI, in light and dark.
+Chitraqoot is a clean, neutral theme for the [Woodpecker CI](https://woodpecker-ci.org) web UI, in light and dark.
 It is one CSS file, loaded through Woodpecker's built-in `WOODPECKER_CUSTOM_CSS_FILE` option.
 You don't need to fork or rebuild Woodpecker.
 
