@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="96" alt="Chitraqoot logo"></p>
+
 # Chitraqoot
 
 Chitraqoot is a clean, neutral theme for the [Woodpecker CI](https://woodpecker-ci.org) web UI, in light and dark.
